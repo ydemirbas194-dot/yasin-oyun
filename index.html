@@ -1,4 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ücretsiz Oyunlar — Tek Tık İndir</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0b0f17;color:#eef2f7;padding:20px}
+    .wrap{max-width:760px;margin:0 auto}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    h1{margin:0;font-size:24px}
+    .tg{background:#1f6feb;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700}
+    .search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #263042;background:#121824;color:#fff;font-size:15px;margin-bottom:14px}
+    .card{background:#121824;border:1px solid #263042;border-radius:14px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    .meta{color:#9aa7bd;font-size:13px;margin-top:4px}
+    .dl{background:#238636;color:#fff;text-decoration:none;padding:12px 18px;border-radius:10px;font-weight:700;white-space:nowrap}
+    .dl:hover{filter:brightness(1.08)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>Ücretsiz Oyunlar</h1>
+      <a class="tg" href="https://t.me/YasinOyun" target="_blank" rel="noopener">Telegram Kanalı</a>
+    </div>
+
+    <input id="ara" class="search" placeholder="Oyun veya mod ara..." oninput="ciz()" />
+    <div id="liste"></div>
+  </div>
+
+  <script>
+    // Buraya sadece ad, etiket/boyut ve indirme linkini yaz
+    const OYUNLAR = [
+      { ad: "Jandarma Modu", bilgi: "Mod • 99 MB", link: "https://t.me/YasinOyun" },
+      { ad: "GTA 5 Mobil Paket", bilgi: "APK / Arşiv", link: "https://t.me/YasinOyun" },
+      { ad: "FS26 Arazi Birleştirme", bilgi: "Mod • ZIP", link: "https://t.me/YasinOyun" }
+    ];
+
+    function ciz() {
+      const q = document.getElementById("ara").value.trim().toLowerCase();
+      const items = OYUNLAR.filter(x => (x.ad + " " + x.bilgi).toLowerCase().includes(q));
+      document.getElementById("liste").innerHTML = items.map(x => `
+        <div class="card">
+          <div>
+            <strong>${x.ad}</strong>
+            <div class="meta">${x.bilgi}</div>
+          </div>
+          <a class="dl" href="${x.link}" target="_blank" rel="noopener" download>Tek Tık İndir</a>
+        </div>
+      `).join("") || `<div class="card">Sonuç bulunamadı.</div>`;
+    }
+    ciz();
+  </script>
+</body>
+</html>
+
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
@@ -65,7 +121,7 @@
                   class="md:col-span-2 px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none"></textarea>
         <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
           <input id="filePicker" type="file" class="text-sm text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-slate-800 file:text-cyan-300 hover:file:bg-slate-700" />
-          <button type="submit" class="px-6 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition">
+          <button type="submit" class="px-6 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400  font-bold transition">
             Listeye Ekle
           </button>
         </div>
@@ -210,18 +266,4 @@
       const newItem = {
         id: Date.now(),
         title: document.getElementById('itemTitle').value.trim(),
-        category: document.getElementById('itemCat').value,
-        version: versionInput || sizeText || 'Yeni',
-        link: document.getElementById('itemLink').value.trim() || 'https://t.me/YasinOyun',
-        desc: document.getElementById('itemDesc').value.trim()
-      };
-      items.unshift(newItem);
-      saveItems();
-      e.target.reset();
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
+        category: document.get
