@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yasin Oyun — APK, Mod ve Oyun İndirme Portalı</title>
+  <meta name="description" content="Yasin Oyun: En güncel mobil oyun APK dosyaları, simülasyon modları ve araç paketleri." />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+  <!-- Üst Menü -->
+  <header class="border-b border-cyan-500/30 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl font-extrabold tracking-tight text-cyan-400">YASIN OYUN</span>
+        <span class="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">APK & MOD</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://t.me/YasinOyun" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
+          Telegram Kanalı
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full space-y-10">
+
+    <!-- Arama ve Filtreler -->
+    <section class="space-y-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <input id="searchInput" type="text" placeholder="Oyun, APK veya mod ara..."
+               class="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none text-slate-100" />
+        <div class="flex flex-wrap gap-2" id="categoryButtons">
+          <button data-cat="Tümü" class="cat-btn px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-sm">Tümü</button>
+          <button data-cat="Aksiyon" class="cat-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm">Aksiyon</button>
+          <button data-cat="Simülasyon" class="cat-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm">Simülasyon</button>
+          <button data-cat="Spor" class="cat-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm">Spor</button>
+          <button data-cat="Mod & Araçlar" class="cat-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm">Mod & Araçlar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dosya / APK Yükleme Paneli -->
+    <section class="bg-slate-900 border border-cyan-500/30 rounded-2xl p-6 space-y-4">
+      <h2 class="text-xl font-bold text-cyan-300">Yeni APK / Mod Ekle</h2>
+      <p class="text-sm text-slate-400">
+        Eklediğin kayıtlar bu cihazdaki tarayıcı hafızasına (localStorage) kaydedilir. Herkesin indirebilmesi için Telegram veya bulut linkini "İndirme Linki" kısmına yazabilirsin.
+      </p>
+      <form id="uploadForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input id="itemTitle" required type="text" placeholder="Dosya / Oyun Adı (örn: FS26 Arazi Modu)"
+               class="px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none" />
+        <select id="itemCat" class="px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none">
+          <option value="Mod & Araçlar">Mod & Araçlar</option>
+          <option value="Simülasyon">Simülasyon</option>
+          <option value="Aksiyon">Aksiyon</option>
+          <option value="Spor">Spor</option>
+        </select>
+        <input id="itemVersion" type="text" placeholder="Sürüm / Boyut (örn: v1.2 • 85 MB)"
+               class="px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none" />
+        <input id="itemLink" type="url" placeholder="İndirme Linki (https://t.me/YasinOyun/...)"
+               class="px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none" />
+        <textarea id="itemDesc" rows="2" placeholder="Kısa açıklama ve kurulum notu..."
+                  class="md:col-span-2 px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none"></textarea>
+        <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
+          <input id="filePicker" type="file" class="text-sm text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-slate-800 file:text-cyan-300 hover:file:bg-slate-700" />
+          <button type="submit" class="px-6 py-2.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition">
+            Listeye Ekle
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- İçerik Kartları -->
+    <section>
+      <div id="itemsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <p id="emptyState" class="hidden text-center text-slate-400 py-10">Aramanıza uygun dosya bulunamadı.</p>
+    </section>
+
+  </main>
+
+  <!-- Detay Modalı -->
+  <div id="detailModal" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-cyan-500/40 rounded-2xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <h3 id="modalTitle" class="text-xl font-bold text-cyan-300"></h3>
+        <button id="closeModal" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="text-xs inline-block px-2 py-1 rounded bg-slate-800 text-cyan-300" id="modalMeta"></div>
+      <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+      <a id="modalDownload" href="#" target="_blank" rel="noopener noreferrer"
+         class="block w-full text-center py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition">
+        İndir / Kanala Git
+      </a>
+    </div>
+  </div>
+
+  <!-- Alt Bilgi -->
+  <footer class="border-t border-slate-800 bg-slate-900/60 py-6 text-center text-sm text-slate-400">
+    <p>© 2026 <strong class="text-cyan-400">Yasin Oyun</strong> — <a href="https://t.me/YasinOyun" target="_blank" class="underline hover:text-cyan-300">t.me/YasinOyun</a></p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'yasin_oyun_items_v1';
+    const defaultItems = [
+      {
+        id: 1,
+        title: 'Farming Simulator Arazi Birleştirme Modu',
+        category: 'Mod & Araçlar',
+        version: 'v1.0 • 12 MB',
+        desc: 'Haritadaki tarlaları birleştirmek için hazırlanmış mod paketi. İndirme ve kurulum detayları için Telegram kanalına göz at.',
+        link: 'https://t.me/YasinOyun'
+      },
+      {
+        id: 2,
+        title: 'Traktör Özelleştirme & Turbo Paketi',
+        category: 'Simülasyon',
+        version: 'v2.1 • 48 MB',
+        desc: 'Turbo ve çamurluk özelleştirme parçalarını içeren traktör mod paketi.',
+        link: 'https://t.me/YasinOyun'
+      }
+    ];
+
+    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultItems;
+    let activeCategory = 'Tümü';
+
+    const grid = document.getElementById('itemsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('searchInput');
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = items.filter(it => {
+        const matchCat = activeCategory === 'Tümü' || it.category === activeCategory;
+        const matchQ = !q || it.title.toLowerCase().includes(q) || (it.desc || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = '';
+      if (!filtered.length) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-900 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-5 flex flex-col justify-between gap-4 transition';
+        card.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">${item.category}</span>
+              <span class="text-slate-400">${item.version || 'APK / Mod'}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">${item.title}</h3>
+            <p class="text-sm text-slate-400 line-clamp-3">${item.desc || ''}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2">
+            <button data-id="${item.id}" class="open-detail flex-1 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition">
+              İncele / İndir
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll('.open-detail').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = items.find(i => i.id == btn.dataset.id);
+          if (!found) return;
+          document.getElementById('modalTitle').textContent = found.title;
+          document.getElementById('modalMeta').textContent = `${found.category} • ${found.version || 'Güncel'}`;
+          document.getElementById('modalDesc').textContent = found.desc || 'Detay için bağlantıya gidin.';
+          document.getElementById('modalDownload').href = found.link || 'https://t.me/YasinOyun';
+          document.getElementById('detailModal').classList.remove('hidden');
+        });
+      });
+    }
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.add('hidden');
+    });
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') e.target.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm';
+        });
+        btn.className = 'cat-btn px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-sm';
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+
+    document.getElementById('uploadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const file = document.getElementById('filePicker').files[0];
+      const versionInput = document.getElementById('itemVersion').value.trim();
+      const sizeText = file ? `${(file.size / (1024 * 1024)).toFixed(1)} MB` : '';
+      const newItem = {
+        id: Date.now(),
+        title: document.getElementById('itemTitle').value.trim(),
+        category: document.getElementById('itemCat').value,
+        version: versionInput || sizeText || 'Yeni',
+        link: document.getElementById('itemLink').value.trim() || 'https://t.me/YasinOyun',
+        desc: document.getElementById('itemDesc').value.trim()
+      };
+      items.unshift(newItem);
+      saveItems();
+      e.target.reset();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
